@@ -1,0 +1,159 @@
+{
+  "info": {
+    "name": "Student AOP Exception API",
+    "description": "Postman collection for Bài tập 4: AOP + Logging + Exception Handler for StudentController",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "GET all students",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/students",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "students"]
+        }
+      }
+    },
+    {
+      "name": "GET student by id - found",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/students/1",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "students", "1"]
+        }
+      }
+    },
+    {
+      "name": "GET student by id - 404",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/students/999",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "students", "999"]
+        }
+      }
+    },
+    {
+      "name": "POST create student - 201",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentCode\": \"SV003\",\n  \"fullName\": \"Le Van C\",\n  \"major\": \"Information Technology\",\n  \"gpa\": 3.5\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/students",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "students"]
+        }
+      }
+    },
+    {
+      "name": "POST create student - 400 invalid GPA",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentCode\": \"SV004\",\n  \"fullName\": \"Pham Thi D\",\n  \"major\": \"Computer Science\",\n  \"gpa\": 5.0\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/students",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "students"]
+        }
+      }
+    },
+    {
+      "name": "PUT update student - 200",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentCode\": \"SV001\",\n  \"fullName\": \"Nguyen Van A Updated\",\n  \"major\": \"Software Engineering\",\n  \"gpa\": 3.8\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/students/1",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "students", "1"]
+        }
+      }
+    },
+    {
+      "name": "PUT update student - 404",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentCode\": \"SV999\",\n  \"fullName\": \"Not Found\",\n  \"major\": \"Unknown\",\n  \"gpa\": 2.5\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/students/999",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "students", "999"]
+        }
+      }
+    },
+    {
+      "name": "DELETE student - 204",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/students/2",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "students", "2"]
+        }
+      }
+    },
+    {
+      "name": "DELETE student - 404",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/students/999",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "students", "999"]
+        }
+      }
+    }
+  ]
+}
